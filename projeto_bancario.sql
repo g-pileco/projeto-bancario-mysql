@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS contas(
     saldo decimal(10, 2) not null CHECK (saldo > 0),
     data_abertura date not null,
     numero_conta char(5) not null,
-    status_conta enum('ativa', 'inativa', 'encerrada') DEFAULT ('ativa'),
+    status_conta enum('ativa', 'inativa', 'encerrada') DEFAULT 'ativa',
     UNIQUE (agencia, numero_conta),
     FOREIGN KEY(id_cliente) REFERENCES clientes (id_cliente));
     
